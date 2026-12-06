@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: backend
+  name: backend-deployment
   namespace: chat-app
 spec:
   replicas: 1
@@ -10,31 +10,35 @@ spec:
       app: backend
   template:
     metadata:
+      name: backend-pod
+      namespace: chat-app
       labels:
         app: backend
     spec:
       containers:
-      - name: backend
-        image: iemafzal/backend:v1
-        imagePullPolicy: Always
+      - name: chatapp-backend
+        image: viraj0510/chatapp-backend:latest
         ports:
         - containerPort: 5001
         env:
-        - name: MONGODB_URI
-          value: "mongodb://root:admin@mongodb:27017/chatApp?authSource=admin"
+        - name: NODE_ENV
+          value: production
         - name: PORT
           value: "5001"
-        - name: NODE_ENV
-          value: "production"
+        - name: MONGODB_URI
+          value: "mongodb://mongoadmin:secret@mongodb:27017/dbname?authSource=admin"
         - name: JWT_SECRET
           valueFrom:
             secretKeyRef:
-              name: backend-secrets
-              key: jwt-secret
+              name: chatapp-secrets
+              key: jwt
         resources:
+          requests:
+            memory: "128Mi"
+            cpu: "250m"
           limits:
             memory: "512Mi"
             cpu: "500m"
-          requests:
-            memory: "256Mi"
-            cpu: "250m"
+
+
+       

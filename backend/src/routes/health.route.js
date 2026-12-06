@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 
 const router = express.Router();
 
+
 // Health check endpoint
 router.get("/", async (req, res) => {
   try {
